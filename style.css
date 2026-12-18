@@ -14,7 +14,6 @@
   --accent: #3f5a78;
   --line: rgba(20, 32, 43, .14);
   --col: 640px;
-  --ph: 80px;         /* height of the food photos */
   --gutter: max(16px, calc((100% - var(--col)) / 2));
 }
 
@@ -59,11 +58,6 @@ h1 {
 .dial svg { flex: none; }
 
 /* ---------- Section dropdown ---------- */
-.sr-only {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
-
 .jump-bar {
   position: sticky; top: 0; z-index: 5;
   padding: 9px var(--gutter);
@@ -122,35 +116,7 @@ section > p { margin: 6px 0 0; }
 .items.two li.cols { border-bottom: 0; padding: 0 0 2px; }
 .items.two i { font-style: normal; font-size: .72rem; color: var(--muted); text-align: right; }
 
-/* ---------- Food photos ---------- */
-/* The photo sits between the dish name and its price, so it never covers text */
-.items li.photo {
-  grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
-  min-height: calc(var(--ph) + 20px);
-}
-.items li.photo span { order: 1; }
-.items li.photo::before {
-  content: ""; order: 2;
-  width: calc(var(--ph) * var(--ar)); height: var(--ph);
-  background: var(--photo) center / contain no-repeat;
-}
-.items li.photo b { order: 3; }
-
-/* Turon photo heads the turon group, above the "ala carte / ala mode" labels */
-.items.two li.cols { align-items: end; }
-.pic {
-  display: block; max-width: 100%;
-  width: calc(var(--ph) * var(--ar)); height: var(--ph);
-  background: var(--photo) left bottom / contain no-repeat;
-}
-
-@media (max-width: 380px) { :root { --ph: 64px; } .special { padding-inline: 14px; } }
-@media (max-width: 340px) {
-  :root { --ph: 52px; }
-  .items li.photo { gap: 8px; }
-  .items li.photo span { font-size: .9375rem; }
-}
+/* Very narrow screens: slimmer price columns so dish names still fit */
 @media (max-width: 300px) {
-  .items li.photo::before, .pic { display: none; }
   .items.two li { grid-template-columns: minmax(0, 1fr) 3.3rem 3.3rem; gap: 6px; }
 }
