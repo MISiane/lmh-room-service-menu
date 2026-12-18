@@ -12,6 +12,7 @@
   <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.jump-bar { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -26,16 +27,19 @@
     </div>
   </header>
 
-  <nav class="chips" aria-label="Menu sections">
-    <a href="#appetizers">Appetizers</a>
-    <a href="#soup">Soup</a>
-    <a href="#salads">Salads</a>
-    <a href="#sandwiches">Sandwiches</a>
-    <a href="#pasta">Pasta &amp; Noodles</a>
-    <a href="#filipino">Filipino</a>
-    <a href="#continental">Continental</a>
-    <a href="#beverage">Beverage</a>
-    <a href="#special">Special Menu</a>
+  <nav class="jump-bar" aria-label="Menu sections">
+    <label class="sr-only" for="jump">Jump to section</label>
+    <select id="jump">
+      <option value="appetizers">Appetizers</option>
+      <option value="soup">Soup</option>
+      <option value="salads">Salads</option>
+      <option value="sandwiches">Sandwiches</option>
+      <option value="pasta">Pasta &amp; Noodles</option>
+      <option value="filipino">Filipino</option>
+      <option value="continental">Continental</option>
+      <option value="beverage">Beverage</option>
+      <option value="special">Special Menu</option>
+    </select>
   </nav>
 
   <main>
@@ -52,7 +56,7 @@
     <section id="soup">
       <h2>Soup</h2>
       <ul class="items">
-        <li><span>Soup du Jour</span><b>P225</b></li>
+        <li class="photo" style="--photo:url(img/soup.webp);--ar:1.05"><span>Soup du Jour</span><b>P225</b></li>
         <li><span>New England Clam Chowder</span><b>P360</b></li>
       </ul>
     </section>
@@ -69,7 +73,7 @@
     <section id="sandwiches">
       <h2>Sandwiches</h2>
       <ul class="items">
-        <li><span>Le Monet Club</span><b>P460</b></li>
+        <li class="photo" style="--photo:url(img/club.webp);--ar:1.40"><span>Le Monet Club</span><b>P460</b></li>
         <li><span>Grilled Cheese</span><b>P420</b></li>
         <li><span>Black Angus Burger</span><b>P520</b></li>
       </ul>
@@ -78,7 +82,7 @@
     <section id="pasta">
       <h2>Pasta &amp; Noodles</h2>
       <ul class="items">
-        <li><span>Linguine Vigan Pasta (Solo)</span><b>P410</b></li>
+        <li class="photo" style="--photo:url(img/pasta.webp);--ar:0.82"><span>Linguine Vigan Pasta (Solo)</span><b>P410</b></li>
         <li><span>Baked Shrimp and Penne (Solo)</span><b>P510</b></li>
         <li><span>Spaghetti Carbonara (Solo)</span><b>P390</b></li>
         <li class="sub"><span>(Sharing)</span><b>P640</b></li>
@@ -122,10 +126,10 @@
       </ul>
       <ul class="items">
         <li><span>Ube Champorado</span><b>P199</b></li>
-        <li><span>Strawberry Champorado</span><b>P199</b></li>
+        <li class="photo" style="--photo:url(img/strawberry-champorado.webp);--ar:1.65"><span>Strawberry Champorado</span><b>P199</b></li>
       </ul>
       <ul class="items two">
-        <li class="cols"><span></span><i>ala carte</i><i>ala mode</i></li>
+        <li class="cols"><span class="pic" style="--photo:url(img/turon.webp);--ar:1.49"></span><i>ala carte</i><i>ala mode</i></li>
         <li><span>Turon Langka</span><b>P210</b><b>P235</b></li>
         <li><span>Ube Cheese Turon</span><b>P190</b><b>P210</b></li>
         <li><span>Classic Turon with Mango Sauce</span><b>P190</b><b>P210</b></li>
@@ -135,5 +139,6 @@
 
   </main>
 
+  <script src="script.js"></script>
 </body>
 </html>
